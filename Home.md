@@ -1,4 +1,4 @@
-**Basic SQL**
+##  Basic SQL
 
 
 CREATE DATABASE EmployeeManagement;
@@ -41,7 +41,7 @@ INSERT INTO TBL_EMPLOYEE VALUES ('James', 'Anderson', 3000.00, 1, 'N' );
 
 http://www.codeproject.com/Articles/990492/RESTful-Day-sharp-Enterprise-Level-Application
 
-Execute a stored procedure from Generic Repository 
+**Execute a stored procedure from Generic Repository **
 
 // Executing a stored procedure
 // Ref - http://stackoverflow.com/questions/27974080/using-generic-repository-and-stored-procedures
@@ -57,4 +57,37 @@ Execute a stored procedure from Generic Repository
             }
         }
 
+--------------------------------------------------------------------------------------------------------------------------
+
+**MVC - sample date annotations**
+
+public class EmployeeViewModel
+    {
+        public int EmployeeId { get; set; }
+        [Required ]
+        [Display(Name = "First name")]
+        [DataType(DataType.Text)]
+        public string Firstname { get; set; }
+        [Required]
+        [Display(Name = "Last name")]
+        public string Lastname { get; set; }
+        [Required]
+        [DataType(DataType.Currency)]
+        public decimal Salary { get; set; }
+
+        [Required(ErrorMessage = "Please select whether employee is permanent or not")]
+        [Display(Name = "Permenent")]
+        public string PermanentChar { get; set; }           
+        public string Permanent { get; set; }
+        public IEnumerable<SelectListItem> PermenentSelectListItems { get; set; }
+
+        //public virtual TBL_DEPARTMENT TBL_DEPARTMENT { get; set; }
+               
+        
+        [Required(ErrorMessage = "Please select an employee department")]
+        [Display(Name = "Department")]
+        public Nullable<int> DepartmentId { get; set; }
+        public IEnumerable<SelectListItem> DepartmentSelectListItems { get; set; }
+        public string DepartmentName { get; set; }
+    }
 --------------------------------------------------------------------------------------------------------------------------
