@@ -285,3 +285,10 @@ public class RestSharpServiceConsumer<TEntity> where TEntity : class
 --------------------------------------------------------------------------------------------------------------------------
 
 
+## JSON, XML to object deserialisation
+
+
+IList<TEntity> entities = JsonConvert.DeserializeObject<IList<TEntity>>(response.Content);
+                    return entities;
+
+--------------------------------------------------------------------------------------------------------------------------
